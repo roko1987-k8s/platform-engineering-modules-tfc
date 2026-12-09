@@ -41,7 +41,7 @@ resource "azurerm_role_definition" "command_invoke" {
 resource "azurerm_role_definition" "cleanup" {
   name              = "${var.name}-destroy-cleanup"
   scope             = var.resource_group_id
-  description       = "Destroy pre-step on ${var.name}: scale Argo CD's controller, delete LoadBalancer Services and Ingresses."
+  description       = "Destroy pre-step on ${var.name}: scale Argo CD's controller, delete LoadBalancer Services, Ingresses and PodDisruptionBudgets."
   assignable_scopes = [var.resource_group_id]
   permissions {
     data_actions = [
@@ -51,6 +51,9 @@ resource "azurerm_role_definition" "cleanup" {
       "Microsoft.ContainerService/managedClusters/services/delete",
       "Microsoft.ContainerService/managedClusters/networking.k8s.io/ingresses/read",
       "Microsoft.ContainerService/managedClusters/networking.k8s.io/ingresses/delete",
+      # PodDisruptionBudgets: one without margin blocks draining the user pool on Destroy.
+      "Microsoft.ContainerService/managedClusters/policy/poddisruptionbudgets/read",
+      "Microsoft.ContainerService/managedClusters/policy/poddisruptionbudgets/delete",
     ]
   }
 }
