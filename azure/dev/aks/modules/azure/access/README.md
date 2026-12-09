@@ -18,7 +18,9 @@ platform (Azure has no session tags, so team isolation is the principal itself):
 - `bot`: "Azure Kubernetes Service RBAC Reader" (read-only, no Secrets).
 - `tools`: "Azure Kubernetes Service RBAC Cluster Admin" (Argo CD bootstrap).
 - `cleanup`: custom role `<aks>-destroy-cleanup` with data actions only: scale Argo CD's
-  application controller and delete LoadBalancer Services and Ingresses (Destroy pre-step).
+  application controller and delete LoadBalancer Services, Ingresses and PodDisruptionBudgets
+  (Destroy pre-step). A PodDisruptionBudget without margin otherwise blocks draining the user
+  node pool, and the Destroy waits for the drain timeout (aks-v1.2.2).
 
 Custom roles are scoped to the workspace resource group (their only assignable scope), so
 the identity that applies this module needs to create role definitions there.
