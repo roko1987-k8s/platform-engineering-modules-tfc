@@ -85,7 +85,7 @@ resource "aws_iam_policy" "boundary" {
       error_message = "Region and environment must exist in the central naming policy."
     }
     precondition {
-      condition     = split(":", var.agent_principal_arn)[4] == var.account_id
+      condition     = split(":", var.agent_principal_arn)[4] == coalesce(var.agent_account_id, var.account_id)
       error_message = "The approved technical principal must belong to the approved AWS account."
     }
   }

@@ -22,7 +22,7 @@ resource "aws_iam_role" "this" {
       error_message = "The workspace region/environment must match the backend assignment context."
     }
     precondition {
-      condition     = split(":", var.foundation.agent_principal_arn)[4] == var.backend.account_id
+      condition     = split(":", var.foundation.agent_principal_arn)[4] == coalesce(var.foundation.agent_account_id, var.backend.account_id)
       error_message = "The approved technical principal must belong to the approved AWS account."
     }
     precondition {

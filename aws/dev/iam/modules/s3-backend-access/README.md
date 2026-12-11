@@ -64,6 +64,10 @@ and real AWS evaluation remain unverified offline.
 
 ## Trust (STS AssumeRole)
 
+With one account per team (AWS Organizations) the agent lives in the management
+account: `foundation.agent_account_id` declares that exact account (optional;
+by default the agent must belong to `backend.account_id`).
+
 Exactly one principal: the IAM user `adp-agent-dev` of the approved account (never
 root, wildcard, roles, STS sessions, GitHub OIDC or Vault identities). Following
 IAM semantics (validated with IAM Access Analyzer): `sts:AssumeRole` +

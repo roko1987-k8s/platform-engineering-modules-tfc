@@ -61,8 +61,14 @@ variable "foundation" {
     boundary_arns       = object({ inspect = string, bootstrap = string, state_read = string, state_write = string })
     revision            = string
     approval_reference  = string
+    # Account of agent_principal_arn when it is NOT the backend account (AWS Organizations).
+    agent_account_id = optional(string)
   })
   nullable = false
+  validation {
+    condition     = var.foundation.agent_account_id == null || can(regex("^[0-9]{12}$", var.foundation.agent_account_id))
+    error_message = "foundation.agent_account_id must be null or a 12-digit AWS account ID."
+  }
   validation {
     # adp-agent-dev is the only approved technical source identity.
     condition     = can(regex("^arn:aws:iam::[0-9]{12}:user/adp-agent-dev$", var.foundation.agent_principal_arn))
