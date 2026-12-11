@@ -20,6 +20,16 @@ variable "environment" {
   nullable    = false
 }
 
+variable "agent_account_id" {
+  description = "Account of agent_principal_arn when it is NOT account_id (AWS Organizations: the agent lives in the management account). Null: the same account."
+  type        = string
+  default     = null
+  validation {
+    condition     = var.agent_account_id == null || can(regex("^[0-9]{12}$", var.agent_account_id))
+    error_message = "agent_account_id must be null or a 12-digit AWS account ID."
+  }
+}
+
 variable "agent_principal_arn" {
   description = "The only approved technical source identity: the IAM user adp-agent-dev."
   type        = string

@@ -30,6 +30,13 @@ session without `aws:SourceIdentity` is denied (`RequireSourceIdentity`), even
 if a role had a weaker trust. The exact inline policy of each role is the
 second, literal layer.
 
+## Agent account (AWS Organizations)
+
+By default `adp-agent-dev` must belong to `account_id`. With one account per team
+the agent lives in the management account: set `agent_account_id` to that account
+(12 digits). Only that exact account is accepted; boundaries and the control role
+are still created in, and only cover, `account_id`.
+
 ## Control role `adp-s3-backend-control`
 
 Trust: only `adp-agent-dev`, session tag `Operation=s3-backend-control`,
